@@ -1,0 +1,4 @@
+<resources>
+    <string name="app_name">Ultron</string>
+    <string name="accessibility_description">Lets Ultron perform only the on-device actions you explicitly confirm.</string>
+</resources>
