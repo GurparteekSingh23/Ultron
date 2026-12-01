@@ -1,0 +1,44 @@
+#!/bin/sh
+
+# Gradle wrapper script for Flutter Android project
+
+APP_HOME=$(cd "$(dirname -- "$0")" && pwd) || exit 1
+
+# Use the JAVA_HOME if set, otherwise use java
+JAVACMD="${JAVA_HOME}/bin/java"
+if [ ! -x "$JAVACMD" ] ; then
+    JAVACMD="java"
+fi
+
+GRADLE_VERSION=8.2
+GRADLE_DISTRIBUTION_URL="https://services.gradle.org/distributions/gradle-${GRADLE_VERSION}-bin.zip"
+GRADLE_USER_HOME="${GRADLE_USER_HOME:-$HOME/.gradle}"
+WRAPPER_DIST_PATH="$GRADLE_USER_HOME/wrapper/dists"
+WRAPPER_JAR_PATH="$WRAPPER_DIST_PATH/gradle-${GRADLE_VERSION}-bin/gradle-${GRADLE_VERSION}/lib/gradle-wrapper.jar"
+
+# Download Gradle wrapper if not present
+if [ ! -f "$WRAPPER_JAR_PATH" ]; then
+    echo "Downloading Gradle $GRADLE_VERSION..."
+    mkdir -p "$WRAPPER_DIST_PATH"
+    curl -L --fail --retry 3 "$GRADLE_DISTRIBUTION_URL" -o "$WRAPPER_DIST_PATH/gradle-${GRADLE_VERSION}-bin.zip"
+    unzip -q "$WRAPPER_DIST_PATH/gradle-${GRADLE_VERSION}-bin.zip" -d "$WRAPPER_DIST_PATH/"
+fi
+
+# Add any default JVM options
+DEFAULT_JVM_OPTS=""
+
+# Collect all arguments for the command line
+APP_ARGS=""
+
+# Add default JVM options
+for opt in $DEFAULT_JVM_OPTS; do
+    APP_ARGS="$APP_ARGS \"$opt\""
+done
+
+# Add command line arguments
+for arg in "$@"; do
+    APP_ARGS="$APP_ARGS \"$arg\""
+done
+
+# Run Gradle
+eval "exec \"$JAVACMD\" $APP_ARGS -jar \"$WRAPPER_JAR_PATH\" \"$@\""
