@@ -31,9 +31,7 @@ jobs:
           channel: stable
 
       - name: Accept Android SDK licenses
-        run: |
-          sdkmanager --licenses || true
-          sdkmanager "platforms;android-35" "build-tools;35.0.0" "platform-tools"
+        run: flutter doctor --android-licenses
 
       - name: Create local.properties
         run: echo "flutter.sdk=$FLUTTER_ROOT" > android/local.properties
