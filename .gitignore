@@ -1,4 +1,7 @@
-.gradle/
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.app/
 build/
 **/build/
 local.properties
@@ -6,4 +9,7 @@ local.properties
 *.keystore
 *.properties
 !gradle.properties
-!gradle/wrapper/gradle-wrapper.properties
+!pubspec.yaml
+.DS_Store
+*.iml
+.gradle/
