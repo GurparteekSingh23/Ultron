@@ -12,7 +12,7 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 360
     steps:
       - name: Check out source
         uses: actions/checkout@v4
@@ -23,6 +23,16 @@ jobs:
           distribution: temurin
           java-version: "17"
           cache: gradle
+
+      - name: Cache Flutter
+        uses: actions/cache@v4
+        with:
+          path: |
+            .pub-cache
+            ${{ env.FLUTTER_ROOT }}/.pub-cache
+          key: ${{ runner.os }}-flutter-${{ hashFiles('pubspec.lock') }}
+          restore-keys: |
+            ${{ runner.os }}-flutter-
 
       - name: Set up Flutter
         uses: subosito/flutter-action@v2
